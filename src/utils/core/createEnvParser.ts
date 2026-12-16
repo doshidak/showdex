@@ -7,6 +7,9 @@ export type EnvDict = Record<string, string>;
  *
  * * Accepts any case for the env key,
  *   such as `SOME_ENV_VARIABLE`, `some-env-variable`, and `SomeEnvVariable`.
+ *   - Keys are uppercased w/ `locale: false` (i.e., `toUpperCase()` instead of `toLocaleUpperCase()`),
+ *     otherwise under a Turkish (or Azerbaijani) locale, `'i'` uppercases to `'İ'` & every key containing an `i`
+ *     (e.g., `indexed-db-name` -> `İNDEXED_DB_NAME`) would miss its entry in the `dict`.
  * * For Webpack and similar bundlers, you'll need to provide a `dict` since the bundler
  *   will directly replace any mention of `process.env.NODE_ENV` (for instance) with the actual value.
  *   - You won't be able to access `process.env` like an object in Node.js environments,
@@ -21,7 +24,7 @@ export const createEnvParser = (
   const env = <T extends string = string>(
     key: string,
     defaultValue = '',
-  ): T => (dict?.[constantCase(key)] || defaultValue) as T;
+  ): T => (dict?.[constantCase(key, { locale: false })] || defaultValue) as T;
 
   env.dict = (shallow?: boolean) => (shallow ? { ...dict } : dict);
 
