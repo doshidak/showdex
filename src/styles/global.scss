@@ -3,3 +3,9 @@
     box-sizing: border-box;
   }
 }
+
+// dnd-kit renders its accessibility live region as a sibling after the module root,
+// so Chrome can still use it as a selection endpoint when double-clicking the battle room
+.showdex-module ~ [id^='DndLiveRegion'] {
+  user-select: none;
+}
